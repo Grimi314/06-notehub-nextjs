@@ -52,7 +52,7 @@ export async function deleteNote(noteId : string, ) : Promise<Note> {
     return deleteNote.data
 }
 
-export async function fetchNoteById(id : string) {
+export async function fetchNoteById(id : string) : Promise<Note> {
      const { data } = await axios.get<Note>(`${BASE_URL}/${id}`,  {headers: {
         Authorization: `Bearer ${myKey}`},
       },);
