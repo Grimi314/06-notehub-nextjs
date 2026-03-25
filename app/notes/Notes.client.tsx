@@ -11,7 +11,7 @@ import Pagination from "@/components/Pagination/Pagination";
 import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import Loader from "@/components/Loader/Loader";
-export default function App() {
+export default function Notes() {
   const [query, setQuery] = useState("");
   const [searchText, setSearchText] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -22,14 +22,11 @@ export default function App() {
     queryFn: () => fetchNotes(query, currentPage, perPage),
     placeholderData: keepPreviousData,
   });
-  const updateSearch = useDebouncedCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      setQuery(event.target.value);
-      setSearchText(event.target.value);
-      setCurrentPage(1);
-    },
-    1000,
-  );
+  const updateSearch = useDebouncedCallback((value: string) => {
+    setQuery(value);
+    setSearchText(value);
+    setCurrentPage(1);
+  }, 1000);
 
   const totalPages = data?.totalPages ?? 0;
 
@@ -37,7 +34,7 @@ export default function App() {
     setCurrentPage(newPage);
   }
 
-  function handelCloseModal() {
+  function handleCloseModal() {
     setIsClicked(false);
   }
 
@@ -62,8 +59,8 @@ export default function App() {
         <NoteList notes={data?.notes ?? []} />
       )}
       {isClicked && (
-        <Modal onClose={handelCloseModal}>
-          <NoteForm onClose={handelCloseModal} />
+        <Modal onClose={handleCloseModal}>
+          <NoteForm onClose={handleCloseModal} />
         </Modal>
       )}
     </div>

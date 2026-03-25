@@ -2,7 +2,7 @@ import css from "./SearchBox.module.css";
 
 interface SearchBoxProps {
   searchText: string;
-  updateSearch: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  updateSearch: (value: string) => void;
 }
 
 export default function SearchBox({
@@ -15,7 +15,7 @@ export default function SearchBox({
       type="text"
       placeholder="Search notes"
       defaultValue={searchText}
-      onChange={updateSearch}
+      onChange={(e) => updateSearch(e.target.value)}
     />
   );
 }

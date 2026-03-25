@@ -7,16 +7,20 @@ import { fetchNotes } from "@/lib/api";
 import Notes from "./Notes.client";
 
 interface NotesPageProps {
-  query: string;
-  page: number;
+  params: {
+    query?: string;
+    page?: number;
+  };
 }
-export default async function NotesPage({ query, page }: NotesPageProps) {
+export default async function NotesPage({ params }: NotesPageProps) {
   const queryClient = new QueryClient();
   const perPage = 12;
+  const search = params.query || "";
+  const page = params.page || 1;
 
   await queryClient.prefetchQuery({
-    queryKey: ["notes", query, page],
-    queryFn: () => fetchNotes(query, page, perPage),
+    queryKey: ["notes", search, page],
+    queryFn: () => fetchNotes(search, page, perPage),
   });
 
   return (

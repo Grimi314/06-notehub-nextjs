@@ -9,7 +9,7 @@ const BASE_URL = "https://notehub-public.goit.study/api/notes";
         totalPages: number;
     }
 
-export async function fetchNotes(searchText: string, page: number , perPage: number): Promise<FetchNotesProps>{
+export async function fetchNotes(searchText: string, page: number , perPage?: number): Promise<FetchNotesProps>{
     const response = await axios.get<FetchNotesProps>(BASE_URL, {
         params: {
             search: searchText,
@@ -28,7 +28,7 @@ export async function fetchNotes(searchText: string, page: number , perPage: num
 
 interface CreateNoteProps {
   title: string ,
-  content: string | null ,
+  content: string ,
   tag: 'Todo' | 'Work' | 'Personal' | 'Meeting' | 'Shopping'
 }
 
@@ -53,7 +53,7 @@ export async function deleteNote(noteId : string, ) : Promise<Note> {
 }
 
 export async function fetchNoteById(id : string) {
-     const { data } = await axios.get<Note>(`http://localhost:3000/notes/${id}`,  {headers: {
+     const { data } = await axios.get<Note>(`${BASE_URL}/${id}`,  {headers: {
         Authorization: `Bearer ${myKey}`},
       },);
   return data;
